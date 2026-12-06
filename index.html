@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#12100e">
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&'IntersectionObserver' in window)document.documentElement.classList.add('js-anim')</script>
+<title>ZAYMC Tiên Môn - Động Thiên Phúc Địa</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="ZAYMC Tiên Môn - Động thiên phúc địa dành cho tu sĩ Java & Bedrock. Tiên môn lệnh: zaymc.vel-go.fun:25360">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Noto+Serif:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&text=%E4%BB%99%E9%96%80%E9%81%93%E5%A3%B9%E8%B2%B3%E5%8F%83%E8%82%86%E4%BC%8D&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#12100e;--ink2:#191612;--ink3:#211d18;
+  --t:#ece4d2;--td:#a59c89;--line:rgba(236,228,210,.13);--line2:rgba(236,228,210,.28);
+  --red:#c4422b;--a:#d3ab62;--ok:#8fb572;--bad:#d9634d;
+  --serif:'Noto Serif',Georgia,serif;--sans:'Be Vietnam Pro',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--han:'Noto Serif SC','Noto Serif',serif;
+  --pad:clamp(20px,6vw,88px);
+  /* chuyển động: giá trị lấy từ token Animate UI */
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-soft:cubic-bezier(.215,.61,.355,1);--spring:cubic-bezier(.34,1.2,.64,1)
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);background:var(--ink);color:var(--t);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+input,button,select,textarea{font:inherit}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);background:var(--ink);border-bottom:1px solid var(--line)}
+.logo-link{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-img{height:36px;width:36px;border-radius:3px;object-fit:cover}
+.logo{font-family:var(--serif);font-weight:800;font-size:18px;letter-spacing:.14em}
+.nl{display:flex;gap:30px;list-style:none}
+.nl a{text-decoration:none;font-size:14px;color:var(--td);padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nl a:hover{color:var(--t);border-color:var(--red)}
+
+/* ---------- section chung ---------- */
+section{padding:clamp(72px,10vw,128px) var(--pad);position:relative}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--td);margin-bottom:18px}
+.eyebrow b{font-family:var(--han);font-weight:700;font-size:15px;color:var(--ink);background:var(--red);width:26px;height:26px;display:grid;place-items:center;border-radius:2px}
+.st{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.4vw,48px);line-height:1.2;letter-spacing:-.01em;max-width:18ch;margin-bottom:16px}
+.ss{color:var(--td);max-width:56ch;margin-bottom:clamp(36px,5vw,64px)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:40px;padding:140px var(--pad) 200px;overflow:hidden}
+.hero-main{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--td);padding:6px 12px;border:1px solid var(--line2);border-radius:2px;margin-bottom:28px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--td)}
+.badge.online{color:var(--t)}.badge.online .dot{background:var(--ok)}
+.badge.offline .dot{background:var(--bad)}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(52px,9vw,128px);line-height:.95;letter-spacing:-.025em;margin-bottom:10px}
+h1 span{display:block;font-weight:600;font-size:.42em;letter-spacing:.32em;text-transform:uppercase;color:var(--red);margin-top:.35em}
+.hero p.lede{font-size:clamp(15px,1.6vw,18px);color:var(--td);max-width:52ch;margin:26px 0 36px;line-height:1.85}
+.hero p.lede strong{color:var(--t);font-weight:600}
+.hero-art{position:relative;height:100%;min-height:340px;z-index:1}
+.sun{position:absolute;right:4%;top:50%;transform:translateY(-42%);width:clamp(200px,28vw,400px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.han i{font-style:normal;display:block}
+.han{display:flex;flex-direction:column;align-items:center;font-family:var(--han);font-weight:900;font-size:clamp(76px,10vw,150px);line-height:1.02;color:var(--ink)}
+.mtn{position:absolute;left:0;right:0;bottom:0;pointer-events:none;z-index:1}
+.mtn.far{height:34vh;background:#241f19;clip-path:polygon(0 100%,0 62%,7% 48%,13% 60%,21% 36%,29% 56%,37% 40%,45% 62%,53% 34%,61% 58%,70% 42%,78% 60%,86% 38%,93% 54%,100% 46%,100% 100%)}
+.mtn.mid{height:24vh;background:#1b1712;clip-path:polygon(0 100%,0 70%,9% 50%,18% 68%,27% 44%,37% 66%,47% 48%,58% 70%,68% 46%,78% 68%,88% 52%,100% 66%,100% 100%)}
+.mtn.near{height:12vh;background:var(--ink);clip-path:polygon(0 100%,0 66%,12% 46%,24% 70%,38% 42%,52% 72%,66% 48%,80% 70%,92% 50%,100% 62%,100% 100%)}
+.mist{z-index:1;position:absolute;left:0;right:0;bottom:6vh;height:14vh;background:linear-gradient(180deg,transparent,rgba(236,228,210,.045),transparent);pointer-events:none}
+
+/* ---------- tab + ô IP ---------- */
+.tabs{display:inline-flex;border:1px solid var(--line2);border-radius:2px;margin-bottom:18px}
+.tab{padding:10px 22px;font-size:14px;font-weight:500;color:var(--td);background:transparent;border:0;cursor:pointer;transition:background .2s,color .2s}
+.tab+.tab{border-left:1px solid var(--line2)}
+.tab:hover{color:var(--t)}
+.tab.active{background:var(--t);color:var(--ink);font-weight:600}
+.panel{display:none}
+.panel.active{display:block;animation:fi .35s var(--ease-out)}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+.ipbox,.portbox{display:flex;align-items:center;justify-content:space-between;gap:28px;width:fit-content;max-width:100%;padding:16px 20px;border:1px solid var(--line2);border-radius:2px;background:var(--ink2);color:var(--t);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.ipbox:hover,.portbox:hover{border-color:var(--a);background:var(--ink3)}
+.portbox{margin-top:10px;padding:12px 20px}
+.iplabel,.portlabel{display:block;font-size:12px;color:var(--td);margin-bottom:3px}
+.ipval,.portval{font-family:var(--mono);font-weight:500;font-size:clamp(15px,2.2vw,22px);color:var(--t);word-break:break-all}
+.portval{font-size:16px}
+.copy{font-size:12px;color:var(--a);border:1px solid var(--line2);padding:3px 10px;border-radius:2px;flex-shrink:0}
+.iphint{font-size:13px;color:var(--td);margin-top:14px;max-width:50ch}
+
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,90px);opacity:0;pointer-events:none;background:var(--t);color:var(--ink);padding:11px 22px;border-radius:2px;font-weight:600;font-size:14px;transition:transform .45s var(--spring),opacity .2s var(--ease-out);z-index:1000}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* ---------- số liệu ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2);border-bottom:1px solid var(--line);margin-bottom:clamp(56px,8vw,104px)}
+.sc{padding:26px 24px 26px 0}
+.sc+.sc{padding-left:24px;border-left:1px solid var(--line)}
+.sv{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.1;color:var(--t)}
+.sl{font-size:14px;color:var(--td);margin-top:6px}
+.sn{font-size:12px;color:var(--td);opacity:.65;margin-top:2px}
+
+/* ---------- thẻ tính năng (do wiki-render sinh ra) ---------- */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-left:1px solid var(--line)}
+.fc{display:block;text-decoration:none;padding:30px 28px 34px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 -1px;transition:background .2s}
+.fc:hover{background:var(--ink2)}
+.fi{font-family:var(--mono);font-size:13px;color:var(--red);margin-bottom:34px;display:block}
+.fc h3{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.3;margin-bottom:10px}
+.fc p{color:var(--td);font-size:14px;line-height:1.75}
+.fc:hover h3{color:var(--a)}
+
+/* ---------- nhập môn ---------- */
+.jcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px)}
+.jh{padding-bottom:18px;border-bottom:1px solid var(--line2);margin-bottom:6px}
+.jh h3{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.2}
+.jh span{font-size:13px;color:var(--td)}
+.steps{list-style:none}
+.step{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.sn2{font-family:var(--serif);font-weight:700;font-size:28px;line-height:1;color:var(--red)}
+.sco h4{font-weight:600;font-size:16px;margin-bottom:4px}
+.sco p{color:var(--td);font-size:14px;line-height:1.75}
+.sco code{font-family:var(--mono);font-size:13px;color:var(--a);background:rgba(236,228,210,.07);padding:1px 7px;border-radius:2px}
+
+/* ---------- bí điển ---------- */
+#wiki{background:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wtabs{display:flex;flex-wrap:wrap;gap:4px 26px;border-bottom:1px solid var(--line);margin-bottom:36px}
+.wtab{padding:12px 0;margin-bottom:-1px;font-size:15px;font-weight:500;color:var(--td);background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;transition:color .2s,border-color .2s}
+.wtab:hover{color:var(--t)}
+.wtab.active{color:var(--t);border-bottom-color:var(--red)}
+.wpanel{display:none}
+.wpanel.active{display:block;animation:fi .35s var(--ease-out)}
+.wloading{color:var(--td);font-size:14px}
+.wc{max-width:860px}
+.wc h3{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.3;margin:44px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.wc h3:first-child{margin-top:0}
+.wc p{color:var(--td);font-size:15px;line-height:1.85;margin-bottom:14px}
+.wc strong{color:var(--t);font-weight:600}
+.wc ul{list-style:none;margin-bottom:18px}
+.wc ul li{color:var(--td);font-size:15px;line-height:1.8;padding-left:22px;position:relative;margin-bottom:8px}
+.wc ul li::before{content:'';position:absolute;left:0;top:.85em;width:10px;height:1px;background:var(--red)}
+.wc code{font-family:var(--mono);font-size:13px;color:var(--a);background:rgba(236,228,210,.07);padding:2px 7px;border-radius:2px;overflow-wrap:anywhere}
+.hl,.warn{padding:4px 0 4px 18px;margin:20px 0;border-left:2px solid var(--a)}
+.warn{border-left-color:var(--red)}
+.hl p,.warn p{margin:0;color:var(--t)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin:20px 0;border-left:1px solid var(--line)}
+.wcard{padding:18px 20px 20px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px}
+.wcard h5{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--t);margin-bottom:6px}
+.wcard p{font-size:13.5px;line-height:1.7;margin:0}
+.tag{font-size:12px;padding:1px 8px;border:1px solid var(--line2);border-radius:2px;color:var(--a);margin-right:6px}
+.tag.bad{color:var(--bad)}
+.rplane{margin:26px 0 8px;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--t);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rplane small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--td)}
+.rlist{list-style:none;counter-reset:r;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border-left:1px solid var(--line);margin:8px 0 18px!important}
+.rlist li{counter-increment:r;padding:11px 14px 11px 44px!important;margin:0!important;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:-1px!important;position:relative;color:var(--td)}
+.rlist li::before{content:counter(r);position:absolute;left:14px;top:11px;width:auto;height:auto;background:none;border-radius:0;font-family:var(--mono);font-size:12px;color:var(--red)}
+.rlist li::after{display:none}
+.rlist li b{color:var(--t);font-weight:600}
+.rlist li em{display:block;font-style:normal;font-size:12px;color:var(--td)}
+.rlist li.gate{background:rgba(196,66,43,.1)}
+.wtable-wrap{overflow-x:auto;margin:14px 0 20px}
+.wtable{width:100%;border-collapse:collapse;font-size:14px}
+.wtable th,.wtable td{padding:11px 14px 11px 0;text-align:left;border-bottom:1px solid var(--line);color:var(--td);vertical-align:top}
+.wtable th{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t);border-bottom-color:var(--line2)}
+.t-pham{color:#a3be8c!important}.t-dia{color:#83b3bd!important}.t-thien{color:#d3ab62!important}
+
+/* ---------- cta + footer ---------- */
+#join{text-align:left}
+#join .jbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+footer{padding:44px var(--pad) 36px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.flogo{font-family:var(--serif);font-weight:800;font-size:17px;letter-spacing:.14em}
+footer p{color:var(--td);font-size:13px;margin-top:4px}
+.socs{display:flex;gap:10px}
+.socs a{width:42px;height:42px;display:grid;place-items:center;color:var(--td);border:1px solid var(--line2);border-radius:2px;transition:color .2s,border-color .2s,background .2s}
+.socs a:hover{color:var(--ink);background:var(--t);border-color:var(--t)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-bottom:180px}
+  .hero-art{position:absolute;right:-8%;top:96px;width:62%;min-height:0;height:260px;opacity:.2}
+  .jcols{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sc:nth-child(3){padding-left:0;border-left:0}
+  .sc:nth-child(n+3){border-top:1px solid var(--line)}
+  #join .jbox{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .nl{gap:16px;max-width:62vw;overflow-x:auto;scrollbar-width:none}
+  .nl::-webkit-scrollbar{display:none}
+  .nl a{white-space:nowrap;font-size:13px}
+  .logo{display:none}
+  .ipbox{gap:16px;padding:14px 16px}
+  .tab{padding:10px 16px}
+}
+/* ---------- chuyển động (mức "More", token Animate UI) ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes sunIn{from{opacity:0;transform:translateY(calc(-42% + 28px)) scale(.92)}}
+@keyframes mtnIn{from{opacity:0;transform:translateY(48px)}}
+@keyframes drift{50%{transform:translateY(-7px)}}
+@keyframes swap{from{opacity:0;transform:translateY(4px)}}
+/* hero vào lần lượt; tiêu đề chính hiện ngay, không ẩn */
+.badge,.hero h1 span,.hero p.lede,.hero .tabs,.hero-main>.panel.active{animation:rise .8s var(--ease-out) backwards;animation-delay:calc(var(--i,0)*90ms + 80ms)}
+.badge{--i:0}.hero h1 span{--i:1}.hero p.lede{--i:2}.hero .tabs{--i:3}.hero-main>.panel{--i:4}
+.sun{animation:sunIn 1.1s var(--ease-out) .25s backwards}
+/* nhấn nút: co nhẹ trên spring, hover chỉ đổi màu/nền */
+.tab{transition:background .2s,color .2s,transform .25s var(--spring)}
+.wtab{transition:color .2s,border-color .2s,transform .25s var(--spring)}
+.ipbox,.portbox{transition:border-color .2s,background .2s,transform .25s var(--spring)}
+.socs a{transition:color .2s,border-color .2s,background .2s,transform .25s var(--spring)}
+.tab:active,.wtab:active,.socs a:active{transform:scale(.97)}
+.ipbox:active,.portbox:active{transform:scale(.985)}
+.copy{min-width:76px;text-align:center}
+.copy.swap{animation:swap .2s var(--ease-out)}
+.sv{font-variant-numeric:tabular-nums}
+.fc h3{transition:color .2s}
+.fi{transition:transform .35s var(--ease-out)}
+.wcard{transition:background .2s}
+.nl a.current{color:var(--t)}
+@media(hover:hover) and (pointer:fine){
+  .fc:hover .fi{transform:translateX(6px)}
+  .wcard:hover{background:var(--ink3)}
+  .socs a:hover{transform:translateY(-2px)}
+  .socs a:active{transform:scale(.97)}
+}
+/* thanh trượt: nav, tab Java/Bedrock, tab bí điển (chỉ dùng transform) */
+.nl{position:relative}
+.nl .nav-ind{position:absolute;left:0;bottom:0;width:1px;height:2px;background:var(--red);transform-origin:0 0;pointer-events:none;opacity:0;transition:transform .45s var(--spring),opacity .2s var(--ease-out)}
+.nl.has-ind a:hover{border-color:transparent}
+.tabs{position:relative}
+.tab-pill{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--t);transform-origin:0 0;pointer-events:none;opacity:0;transition:transform .45s var(--spring),opacity .2s var(--ease-out)}
+.tabs.has-pill .tab{position:relative;z-index:1}
+.tabs.has-pill .tab.active{background:transparent}
+.wtabs{position:relative}
+.wtab-ind{position:absolute;left:0;top:0;width:1px;height:2px;background:var(--red);transform-origin:0 0;pointer-events:none;opacity:0;transition:transform .45s var(--spring),opacity .2s var(--ease-out)}
+.wtabs.has-ind .wtab.active{border-bottom-color:transparent}
+/* hiện dần khi cuộn tới (chỉ bật khi JS chạy và không giảm chuyển động) */
+.js-anim [data-r]{opacity:0;transform:translateY(16px);will-change:transform,opacity;transition:opacity .3s var(--ease-out),transform .5s var(--ease-out);transition-delay:var(--d,0ms)}
+.js-anim [data-r].in{opacity:1;transform:none}
+/* ---------- giao diện mềm hơn: bo góc, thẻ rời, ánh sáng ---------- */
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{border-radius:999px;padding:7px 14px}
+.tabs{border-radius:14px;padding:3px}
+.tab{border-radius:11px}
+.tab+.tab{border-left:0}
+.tab-pill{top:3px;bottom:3px;border-radius:11px;transition:transform .45s var(--spring),width .45s var(--spring),opacity .2s var(--ease-out)}
+.ipbox,.portbox{border-radius:16px}
+.copy{border-radius:9px}
+.eyebrow b{border-radius:7px}
+.logo-img{border-radius:9px}
+.socs a{border-radius:14px}
+.toast{border-radius:14px}
+.sc code,.sco code,.wc code{border-radius:6px}
+.tag{border-radius:7px}
+.hl,.warn{border-radius:2px 12px 12px 2px;background:rgba(236,228,210,.03);padding:10px 16px 10px 18px}
+.sun{box-shadow:0 0 150px 10px rgba(196,66,43,.30),inset 0 -20px 60px rgba(0,0,0,.18)}
+.sun::before,.sun::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.sun::before{inset:-26px;border:1px dashed rgba(211,171,98,.38);animation:spin 70s linear infinite}
+.sun::after{inset:-56px;border:1px solid rgba(236,228,210,.10);animation:spin 110s linear infinite reverse}
+.hero.off .sun::before,.hero.off .sun::after{animation-play-state:paused}
+/* thẻ tách rời, bo góc, nhấc nhẹ + vệt sáng theo chuột */
+.stats{border:0;gap:12px}
+.stats .sc,.stats .sc:nth-child(n){padding:22px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(236,228,210,.025)}
+.feats{gap:14px;border-left:0}
+.fc{position:relative;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:20px;background:rgba(236,228,210,.02);transition:background .25s,border-color .25s,transform .35s var(--spring),box-shadow .35s var(--ease-out)}
+.fc>*{position:relative}
+.fc::before,.wcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(211,171,98,.14),transparent 70%);transition:opacity .3s var(--ease-out)}
+.wgrid{gap:12px;border-left:0}
+.wcard{position:relative;overflow:hidden;margin:0;border:1px solid var(--line);border-radius:16px;background:var(--ink);transition:background .25s,border-color .25s,transform .35s var(--spring)}
+.wcard>*{position:relative}
+.rlist{gap:8px;border-left:0}
+.rlist li{border:1px solid var(--line)!important;border-radius:12px;margin:0!important}
+.wtable-wrap{border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.wtable tr:last-child td{border-bottom:0}
+@media(hover:hover) and (pointer:fine){
+  .fc:hover,.wcard:hover{border-color:var(--line2);transform:translateY(-4px)}
+  .fc:hover{background:var(--ink2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .fc:hover::before,.wcard:hover::before{opacity:1}
+}
+.js-anim [data-r]{transform:translateY(18px) scale(.975)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#home" class="logo-link">
+    <img src="apple-touch-icon.png" alt="" class="logo-img">
+    <span class="logo">ZAYMC</span>
+  </a>
+  <ul class="nl">
+    <li><a href="#home" class="smooth">Sơn Môn</a></li>
+    <li><a href="#features" class="smooth">Bí Thuật</a></li>
+    <li><a href="#howto" class="smooth">Nhập Môn</a></li>
+    <li><a href="#wiki" class="smooth">Bí Điển</a></li>
+    <li><a href="#join" class="smooth">Nhập Đạo</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="mtn far"></div><div class="mtn mid"></div><div class="mist"></div><div class="mtn near"></div>
+  <div class="hero-main">
+    <div class="badge" id="statusBadge"><span class="dot"></span>Đang dò xét thiên cơ...</div>
+    <h1>ZAYMC<span>Tiên Môn</span></h1>
+    <p class="lede">Động thiên phúc địa của những người yêu luyện đan, tầm bảo, phi thăng và những chuyến viễn du không hồi kết. Lưỡng giới <strong>Java</strong> và <strong>Bedrock</strong> đều khai mở.</p>
+    <div class="tabs">
+      <button class="tab active" data-type="java" onclick="switchTab('java')">Java</button>
+      <button class="tab" data-type="bedrock" onclick="switchTab('bedrock')">Bedrock</button>
+    </div>
+    <div class="panel active" id="panel-java">
+      <button type="button" class="ipbox" onclick="copyIP('zaymc.vel-go.fun:25360')">
+        <span><span class="iplabel">Tiên Môn Lệnh · Java</span><span class="ipval">zaymc.vel-go.fun:25360</span></span><span class="copy">Sao chép</span>
+      </button>
+      <p class="iphint">Dán vào ô "Server Address" trong Minecraft Java Edition.</p>
+    </div>
+    <div class="panel" id="panel-bedrock">
+      <button type="button" class="ipbox" onclick="copyIP('zaymc.vel-go.fun')">
+        <span><span class="iplabel">Tiên Môn Lệnh · Bedrock</span><span class="ipval">zaymc.vel-go.fun</span></span><span class="copy">Sao chép</span>
+      </button>
+      <button type="button" class="portbox" onclick="copyIP('25360')">
+        <span><span class="portlabel">Linh Môn Khẩu (Port)</span><span class="portval">25360</span></span><span class="copy">Sao chép</span>
+      </button>
+      <p class="iphint">IP vào ô "Server Address", Linh Môn Khẩu vào ô "Port" khi thêm máy chủ.</p>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="sun"><span class="han"><i>仙</i><i>門</i></span></div></div>
+</section>
+
+<section id="features">
+  <div class="eyebrow"><b>壹</b>Vì sao chọn ZAYMC</div>
+  <h2 class="st">Một tiên môn, vô vàn bí thuật</h2>
+  <p class="ss">Động thiên phúc địa với những công pháp, tông môn và con đường tu hành riêng cho từng đạo hữu.</p>
+  <div class="stats">
+    <div class="sc"><div class="sv" id="onlinePlayers">--</div><div class="sl">Đạo hữu tại môn</div><div class="sn">Cập nhật mỗi phút</div></div>
+    <div class="sc"><div class="sv">24/7</div><div class="sl">Tiên môn khai mở</div></div>
+    <div class="sc"><div class="sv">Java + BE</div><div class="sl">Lưỡng giới tương thông</div></div>
+    <div class="sc"><div class="sv" data-count="100">100</div><div class="sl">Tiên vị tối đa</div></div>
+  </div>
+  <div class="feats" id="featCards"></div>
+</section>
+
+<section id="howto">
+  <div class="eyebrow"><b>貳</b>Nhập môn</div>
+  <h2 class="st">Bốn bước để bước vào tiên môn</h2>
+  <p class="ss">Chọn phiên bản đạo hữu đang chơi để xem chỉ dẫn.</p>
+  <div class="jcols">
+    <div class="jc">
+      <div class="jh"><h3>Java</h3><span>PC / Mac / Linux</span></div>
+      <ol class="steps">
+        <li class="step"><div class="sn2">1</div><div class="sco"><h4>Mở Minecraft Java Edition</h4><p>Phiên bản 1.12 – 1.21+ đều vào được.</p></div></li>
+        <li class="step"><div class="sn2">2</div><div class="sco"><h4>Multiplayer → Add Server</h4><p>Nhấn "Multiplayer", sau đó chọn "Add Server".</p></div></li>
+        <li class="step"><div class="sn2">3</div><div class="sco"><h4>Nhập Tiên Môn Lệnh</h4><p>Điền <code>zaymc.vel-go.fun:25360</code> vào ô "Server Address" rồi nhấn Done.</p></div></li>
+        <li class="step"><div class="sn2">4</div><div class="sco"><h4>Vào tiên môn</h4><p>Double-click vào máy chủ vừa thêm để kết nối. Chúc đạo hữu hanh thông.</p></div></li>
+      </ol>
+    </div>
+    <div class="jc">
+      <div class="jh"><h3>Bedrock</h3><span>Mobile / Windows / Console</span></div>
+      <ol class="steps">
+        <li class="step"><div class="sn2">1</div><div class="sco"><h4>Mở Minecraft Bedrock</h4><p>Khởi động Minecraft Bedrock Edition trên thiết bị của đạo hữu.</p></div></li>
+        <li class="step"><div class="sn2">2</div><div class="sco"><h4>Play → Servers → Add Server</h4><p>Nhấn "Play", chọn tab "Servers", sau đó nhấn "Add Server".</p></div></li>
+        <li class="step"><div class="sn2">3</div><div class="sco"><h4>Nhập IP và Port</h4><p>Server Address: <code>zaymc.vel-go.fun</code><br>Port: <code>25360</code></p></div></li>
+        <li class="step"><div class="sn2">4</div><div class="sco"><h4>Lưu và vào tiên môn</h4><p>Nhấn "Save" rồi "Play" để bước vào. Chúc đạo hữu hanh thông.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="wiki">
+  <div class="eyebrow"><b>參</b>Bí điển</div>
+  <h2 class="st">Tu Tiên Bí Điển</h2>
+  <p class="ss">Chọn một mục để tra cứu công pháp, quy tắc và các bí thuật trong tiên môn.</p>
+  <div class="wtabs" id="wikiTabs"></div>
+  <div class="wpanels" id="wikiPanels"><div class="wc wloading">Đang mở bí điển...</div></div>
+</section>
+
+<section id="join">
+  <div class="eyebrow"><b>肆</b>Nhập đạo</div>
+  <div class="jbox">
+    <div>
+      <h2 class="st">Đạo hữu đã sẵn sàng?</h2>
+      <p class="ss" style="margin-bottom:0">Sao chép Tiên Môn Lệnh và nhập đạo ngay hôm nay.</p>
+    </div>
+    <div>
+      <div class="tabs">
+        <button class="tab active" data-type="java" onclick="switchTab('java')">Java</button>
+        <button class="tab" data-type="bedrock" onclick="switchTab('bedrock')">Bedrock</button>
+      </div>
+      <div class="panel active" id="panel-2-java">
+        <button type="button" class="ipbox" onclick="copyIP('zaymc.vel-go.fun:25360')">
+        <span><span class="iplabel">Java</span><span class="ipval">zaymc.vel-go.fun:25360</span></span><span class="copy">Sao chép</span>
+      </button>
+      </div>
+      <div class="panel" id="panel-2-bedrock">
+        <button type="button" class="ipbox" onclick="copyIP('zaymc.vel-go.fun')">
+        <span><span class="iplabel">Bedrock</span><span class="ipval">zaymc.vel-go.fun</span></span><span class="copy">Sao chép</span>
+      </button>
+        <button type="button" class="portbox" onclick="copyIP('25360')">
+        <span><span class="portlabel">Linh Môn Khẩu (Port)</span><span class="portval">25360</span></span><span class="copy">Sao chép</span>
+      </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><div class="flogo">ZAYMC TIÊN MÔN</div><p>© 2026 ZAYMC Tiên Môn. Kết tinh từ đạo tâm của cộng đồng đạo hữu.</p></div>
+  <div class="socs">
+    <a href="https://discord.gg/7PDHeGmXmA" target="_blank" rel="noopener noreferrer" class="dc" title="Quần Tiên Hội">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+    </a>
+    <a href="https://www.tiktok.com/@zaymcnetwork" target="_blank" rel="noopener noreferrer" class="tt" title="Linh Ảnh Các">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z"/></svg>
+    </a>
+    <a href="https://web.facebook.com/profile.php?id=61595228516434" target="_blank" rel="noopener noreferrer" class="fb" title="Thiên Mệnh Các">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="https://instagram.com/zaymcnetwork" target="_blank" rel="noopener noreferrer" class="ig" title="Huyễn Ảnh Các">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.885 5.885 0 001.384 2.126A5.868 5.868 0 004.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.898 5.898 0 002.126-1.384 5.86 5.86 0 001.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.89 5.89 0 00-1.384-2.126A5.847 5.847 0 0019.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 01-.899 1.382 3.744 3.744 0 01-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 01-1.379-.899 3.644 3.644 0 01-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script type="application/json" id="wikiData">{"version":1,"tabs":[{"id":"tu-tien","icon":"✨","label":"Tu Tiên","blocks":[{"t":"h","text":"🌱 Bắt đầu con đường tu tiên","id":"wk-nhapmon"},{"t":"p","text":"Hoan nghênh đạo hữu bước vào tiên lộ ZAYMC. Từ hôm nay, hãy nhập môn, hấp thu linh khí, tôi luyện đạo tâm và từng bước vấn đỉnh cảnh giới cao hơn."},{"t":"h","text":"📜 Khẩu quyết nhập môn"},{"t":"ul","items":["`/nhapmon` — Chính thức nhập môn, khai mở tiên duyên.","`/tutien` — Mở bí lục tu tiên, tra cứu các mục có thể sử dụng.","`/tutien thongtin` — Quan sát cảnh giới, tu vi, linh khí, sinh mệnh và giới vực hiện tại.","`/hud` — Bật hoặc ẩn bảng hiển thị sinh mệnh và linh khí trên thanh hotbar.","`/dao` — Để thiên đạo định đoạt đạo của đạo hữu (một lần duy nhất). Xem mục [Đạo, Hướng Tu & Nghề](tab:dao-nghe:wk-dao).","`/huongtu` — Chọn hướng tu chiến đấu: Kiếm Tu, Thể Tu, Ma Tu, Pháp Tu và nhiều hướng khác.","`/nghe` — Bái nhập nghề tu tiên: luyện đan, luyện khí, khai khoáng, trồng trọt, săn yêu, câu cá..."]},{"t":"h","text":"🧭 Con đường tu hành"},{"t":"cards","cards":[{"title":"1. Nhập môn","text":"Dùng `/nhapmon` để bắt đầu hành trình."},{"title":"2. Ngồi thiền","text":"Vận hành `/tuluyen` để tĩnh tọa, hấp thu thiên địa linh khí."},{"title":"3. Đột phá","text":"Khi tu vi viên mãn và đủ điều kiện, vận dụng `/dotpha` để phá cảnh."},{"title":"4. Khám phá","text":"Tầm bảo, lĩnh ngộ công pháp và chuẩn bị pháp bảo trước khi bước vào hiểm địa."}]},{"t":"h","text":"🧘 Tu luyện và đột phá","id":"wk-tuluyen"},{"t":"ul","items":["Dùng `/tuluyen` để bắt đầu hoặc dừng ngồi thiền.","Tĩnh tọa quá lâu có thể dẫn đến tẩu hỏa nhập ma; đạo hữu chớ nóng vội.","Từ Trúc Cơ trở đi, đột phá có thể dẫn tới lôi kiếp. Hãy chuẩn bị đầy đủ trước khi nghịch thiên phá cảnh."]},{"t":"h","text":"☁️ Cảnh giới, phi thăng và hạ giới","id":"wk-canhgioi"},{"t":"ul","items":["`/phithang` — Thử phi thăng lên giới trên khi đủ điều kiện.","`/hagioi` — Đi xuống giới dưới.","Tiên môn có Hạ Giới, Tiên Giới và Thần Giới. Thiên kiếp có thể gây tử vong.","Ở Tiên Giới hoặc Thần Giới, `/rtp` mở menu dịch chuyển ngẫu nhiên."]},{"t":"h","text":"🏔️ Bảng cảnh giới (từ thấp đến cao)","id":"wk-bangcanhgioi"},{"t":"p","text":"Tu sĩ đi từ **Phàm Nhân** lên dần theo thứ tự dưới đây. Mỗi cảnh giới (trừ Phàm Nhân) có **9 tầng**; Phàm Nhân có 3 tầng: Dưỡng Khí → Khai Mạch → Tẩy Tủy. Đạt cảnh giới cuối của một giới thì dùng `/phithang` để lên giới kế tiếp (không dùng `/dotpha`)."},{"t":"realm","title":"🌱 Phàm Nhân","sub":"Khởi điểm · 3 tầng","items":[]},{"t":"realm","title":"🌍 Hạ Giới","sub":"9 cảnh giới","items":[{"name":"Luyện Khí"},{"name":"Trúc Cơ"},{"name":"Kết Đan"},{"name":"Nguyên Anh"},{"name":"Hóa Thần"},{"name":"Luyện Hư"},{"name":"Hợp Thể"},{"name":"Đại Thừa"},{"name":"Độ Kiếp","note":"Cổng phi thăng → Tiên Giới"}]},{"t":"realm","title":"☁️ Tiên Giới","sub":"9 cảnh giới · linh khí đậm hơn, quái mạnh hơn","items":[{"name":"Chân Tiên"},{"name":"Thiên Tiên"},{"name":"Huyền Tiên"},{"name":"Kim Tiên"},{"name":"Thái Ất Ngọc Tiên"},{"name":"Đại La Kim Tiên"},{"name":"Chuẩn Thánh"},{"name":"Thánh Nhân"},{"name":"Đạo Tổ","note":"Cổng phi thăng → Thần Giới"}]},{"t":"realm","title":"⚡ Thần Giới","sub":"8 cảnh giới · linh khí dày nhất","items":[{"name":"Thần Nhân"},{"name":"Thần Tướng"},{"name":"Thần Vương"},{"name":"Thần Hoàng"},{"name":"Thần Đế"},{"name":"Thần Tôn"},{"name":"Thần Chủ"},{"name":"Chí Tôn","note":"Đỉnh cao cảnh giới"}]},{"t":"note","text":"💡 Cảnh giới càng cao thì máu tối đa, sát thương và sức mạnh chiêu thức càng lớn. Đột phá từ Trúc Cơ trở đi có thể dẫn tới lôi kiếp, phi thăng cũng có thể thất bại, hãy chuẩn bị kỹ."},{"t":"note","text":"💡 Tu sĩ **Tà Đạo** thấy tên cảnh giới riêng (ví dụ Hạ Giới: Luyện Ma → Ma Kiếp; Tiên Giới: Ma Tiên → Ma Tổ; Thần Giới: Tà Thần → Hỗn Độn Ma Tôn). Chỉ là tên gọi khác, cơ chế cảnh giới vẫn như bảng trên. Xem thêm mục [Đạo, Hướng Tu & Nghề](tab:dao-nghe:wk-dao)."},{"t":"h","text":"⚔️ Công pháp và chiêu pháp","id":"wk-congphap"},{"t":"ul","items":["Cầm sách chiêu thức hoặc công pháp rồi dùng `/hoc` để lĩnh ngộ.","`/chieuphap` — Xem chiêu pháp đã học.","`/congphap` — Xem hoặc vận hành công pháp bị động.","Khi đã bật chiêu pháp, cầm kiếm và giữ chuột phải để xuất chiêu. Xem hướng dẫn trong tiên môn để biết thao tác cụ thể."]},{"t":"h","text":"🌿 Linh thảo, linh đan và luyện đan"},{"t":"ul","items":["Thu thập hạt giống linh thảo trong quá trình hành tẩu và làm theo chỉ dẫn trên vật phẩm.","Đập cỏ ngoài thiên nhiên cũng có **xác suất thấp** rơi ra linh thảo. Xem chi tiết ở mục [Linh thảo từ bụi cỏ](tab:dao-nghe:wk-thaoco).","`/tutien luyendan` — Mở bảng công thức lò luyện đan.","Đọc mô tả vật phẩm và công thức trong tiên môn trước khi chế tạo."]},{"t":"h","text":"🏯 Bí cảnh và yêu thú trấn thủ"},{"t":"ul","items":["`/tutien biccanh` — Xem thông tin bí cảnh.","`/tutien vao-bicanh` — Vào bí cảnh khi đủ điều kiện.","Chuẩn bị pháp bảo và linh đan hồi phục trước khi khiêu chiến yêu thú hoặc tiến vào hiểm địa."]},{"t":"note","text":"💡 Đạo hữu có thể dùng `/tutien help` để xem các khẩu lệnh được phép sử dụng. Nếu bí điển có điểm khác với thông báo trong tiên môn, hãy lấy chỉ dẫn trong game làm chuẩn hoặc thỉnh giáo Tiên Sư."}],"card":{"icon":"✨","title":"Tu Tiên Đạo","desc":"Nhập môn, tu luyện, đột phá, phi thăng, công pháp và chiêu pháp — trọn bộ hành trình tu tiên."}},{"id":"dao-nghe","icon":"🧬","label":"Đạo, Hướng Tu & Nghề","blocks":[{"t":"h","text":"🧬 Đạo — con đường do thiên đạo định đoạt","id":"wk-dao"},{"t":"p","text":"Khi nhập môn, thiên đạo sẽ định cho đạo hữu một **đạo**. Đạo quyết định tốc độ hấp thu linh khí, độ dày huyết khí, sức công kích và mức nguy hiểm khi tẩu hỏa nhập ma. Đạo được định **một lần duy nhất**, đã định thì không thể đổi."},{"t":"ul","items":["Nhập môn lần đầu, đạo sẽ được định ngẫu nhiên cùng thiên phú, tộc và linh căn. Đạo hữu cũ chưa có đạo có thể gõ `/dao` để thiên đạo định đoạt.","**Thiên Mệnh Chi Tử** luôn bước trên Chính Đạo.","Muốn biết đạo hiện tại của mình, mở bảng nhập môn hoặc xem trên bảng thông tin tu sĩ."]},{"t":"table","head":["Đạo","Xác suất","Hấp thu linh khí","Huyết khí","Sát thương","Tẩu hỏa nhập ma"],"rows":[["{#ffd166}Chính Đạo{/}","~42%","×1.00","×1.35","×1.35","Khó"],["{#b36bff}Tà Đạo{/}","~42%","×1.50","×1.35","×1.35","Rất dễ"],["{#ffe66d}Phật Đạo{/}","~5%","×0.85","×1.50","×1.20","Gần như không"],["{#69e7ff}Tiêu Dao Đạo{/}","~4.8%","×1.20","×1.15","×1.15","Bình thường"],["{#ff5d5d}Huyết Đạo{/}","~2.7%","×1.30","×1.50","×1.55","Cực dễ"],["{#e49bff}Lôi Đạo{/}","~2.6%","×1.00","×1.20","×1.60","Bình thường"],["{#7ee08a}Trường Sinh Đạo{/}","~1.7%","×0.90","×1.80","×1.00","Rất khó"]]},{"t":"cards","cards":[{"title":"Chính Đạo","text":"Căn cơ vững chắc, tu luyện tốc độ thường, ít khi tẩu hỏa nhập ma."},{"title":"Tà Đạo","text":"Hấp thu linh khí nhanh hơn nhưng căn cơ bất ổn, dễ tẩu hỏa. Có tên cảnh giới riêng và học được sách chiêu thức Tà Đạo."},{"title":"Phật Đạo","text":"Từ bi hộ thể: tu chậm hơn, huyết khí cực dày, tu liên tục rất lâu cũng không lo tẩu hỏa."},{"title":"Tiêu Dao Đạo","text":"Tiêu dao tự tại: tu nhanh hơn thường, thể chất vừa phải, nguy cơ tẩu hỏa như người thường."},{"title":"Huyết Đạo","text":"Lấy huyết luyện thân: huyết khí và sát thương rất cao, tu nhanh, đổi lại cực dễ tẩu hỏa nhập ma."},{"title":"Lôi Đạo","text":"Dẫn lôi nhập thể: sát thương vượt trội, huyết khí khá, tu luyện tốc độ thường."},{"title":"Trường Sinh Đạo","text":"Cầu trường sinh bất tử: huyết khí dày nhất, căn cơ vững như bàn thạch; sát thương thấp, tu luyện chậm."}]},{"t":"warn","text":"⚠️ Xác suất và các hệ số trên có thể được Tiên Sư điều chỉnh. Phật Đạo, Tiêu Dao Đạo, Huyết Đạo, Lôi Đạo và Trường Sinh Đạo dùng chung tên cảnh giới với Chính Đạo và không học được sách chiêu thức riêng của Tà Đạo. Nếu khác với thông tin hiển thị trong tiên môn, hãy lấy thông tin trong tiên môn làm chuẩn."},{"t":"h","text":"⚔️ Hướng tu — con đường chiến đấu","id":"wk-huongtu"},{"t":"p","text":"Khác với đạo (do thiên đạo định), **hướng tu** là con đường chiến đấu do chính đạo hữu lựa chọn. Hướng tu nhân thêm vào chỉ số có sẵn từ cảnh giới và đạo, không thay thế chúng."},{"t":"ul","items":["`/huongtu` — Mở bảng chọn hướng tu, bấm vào hướng muốn chọn.","Lần chọn đầu tiên miễn phí; muốn đổi hướng phải chờ **72 giờ** kể từ lần chọn trước.","Bấm vào nút **Bỏ hướng tu** để trở về con đường cân bằng (không buff, không nhược điểm)."]},{"t":"table","head":["Hướng tu","Sở trường","Đánh đổi"],"rows":[["**Kiếm Tu**","Đánh thường +15%, chiêu thức +10%, chiêu kiếm mạnh thêm +30%, ngự kiếm nhanh +30%","Máu −15%, nhận thêm 5% sát thương"],["**Thể Tu**","Máu +35%, đánh thường +20%, nhận ít hơn 18% sát thương","Chiêu thức −15%, ngự kiếm chậm hơn 10%"],["**Ma Tu**","Đánh thường +10%, chiêu thức +15%, hút máu 8% sát thương đánh thường","Máu −5%"],["**Pháp Tu**","Chiêu thức +20%, chiêu diện rộng / hình quạt / tia / mưa mạnh thêm +15%","Máu −10%, đánh thường −20%, nhận thêm 5% sát thương"],["**Võ Tu**","Đánh thường +35%, máu +5%, chí mạng 15% (sát thương ×1.6)","Chiêu thức −20%"],["**Phong Tu**","Né đòn 15%, chiêu lướt và dịch chuyển mạnh thêm +30%, ngự kiếm nhanh +20%","Máu −10%"],["**Cung Tu**","Chiêu phóng mạnh thêm +35%, chiêu tia +20%, chiêu đánh thẳng +10%, chiêu thức +5%, né đòn 5%","Máu −10%, đánh thường −10%"],["**Phật Tu**","Máu +15%, nhận ít hơn 12% sát thương, hút máu 4%","Đánh thường −10%, chiêu thức −10%"],["**Sát Tu**","Đánh thường +20%, chí mạng 22% (sát thương ×1.8), hút máu 5%","Máu −15%, nhận thêm 15% sát thương"],["**Hộ Pháp**","Máu +25%, nhận ít hơn 10% sát thương, phản chấn 25% sát thương về phía kẻ đánh","Đánh thường −10%, chiêu thức −15%, ngự kiếm chậm hơn 5%"]]},{"t":"note","text":"💡 **Né đòn** chỉ áp dụng với đòn do quái, người chơi hoặc mũi tên gây ra (không né được rơi từ cao, lửa, ngạt...). **Chí mạng** chỉ áp dụng với đòn đánh thường. **Phản chấn** dội lại một phần sát thương đã gây ra cho kẻ đánh đạo hữu."},{"t":"h","text":"🛠️ Nghề tu tiên","id":"wk-nghe"},{"t":"p","text":"Bên cạnh con đường chiến đấu, đạo hữu có thể bái nhập **nghề** để hưởng buff trong sản xuất và hành tẩu. Mỗi nghề có cấp từ **Nhất Phẩm đến Cửu Phẩm**; làm đúng việc của nghề sẽ tích kinh nghiệm nghề, đủ thì lên cấp."},{"t":"ul","items":["`/nghe` — Mở bảng nghề, bấm vào nghề muốn bái nhập.","Mỗi đạo hữu học được tối đa **2 nghề** cùng lúc.","**Shift + chuột phải** vào nghề trong bảng để bỏ nghề."]},{"t":"table","head":["Nghề","Làm gì để lên cấp","Buff mỗi cấp"],"rows":[["**Luyện Đan Sư**","Luyện đan ở Lò Luyện Đan","Giảm 1.5% nổ lò, +3% xác suất mẻ luyện ra gấp đôi"],["**Luyện Khí Sư**","Luyện khí ở Lò Luyện Kim","Giảm 1.5% nổ lò, +2.5% xác suất mẻ luyện ra gấp đôi"],["**Trận Pháp Sư**","Lập trận pháp","Trận pháp do đạo hữu lập có bán kính lớn thêm 4%"],["**Dược Sư**","Thu hoạch linh thảo đã trồng","+5% rơi thêm linh thảo, +3% rơi thêm hạt giống"],["**Khai Khoáng Sư**","Đào quặng","+4% xác suất quặng rơi thêm một lượt khoáng thạch"],["**Linh Nông Sư**","Gặt cây trồng thường đã chín (lúa mì, cà rốt, khoai tây, củ cải đường, dưa hấu, bí ngô...)","+5% xác suất cây trồng rơi thêm một lượt"],["**Liệp Sư**","Tự tay giết quái hung hãn","+6% tỉ lệ quái rơi sách chiêu thức và đan dược"],["**Ngư Sư**","Câu cá","+4% xác suất câu được thêm một phần"],["**Tĩnh Tọa Sư**","Ngồi thiền hấp thu linh khí bằng `/tuluyen`","+2% tốc độ hấp thu linh khí"]]},{"t":"note","text":"💡 Buff nhân theo cấp: nghề ở **Cửu Phẩm** nhận gấp 9 lần buff mỗi cấp (ví dụ Khai Khoáng Sư Cửu Phẩm có 36% xác suất quặng rơi thêm). Linh thảo đã trồng thuộc về Dược Sư; cây trồng thường mới thuộc về Linh Nông Sư."},{"t":"warn","text":"⚠️ Chỉ tính kinh nghiệm và buff khi đạo hữu ở chế độ sinh tồn. Liệp Sư không tăng tỉ lệ rơi đồ từ boss. Các con số buff có thể được Tiên Sư điều chỉnh để cân bằng tiên môn."},{"t":"h","text":"🌿 Linh thảo từ bụi cỏ","id":"wk-thaoco"},{"t":"p","text":"Không chỉ trồng trọt, đạo hữu đi ngang đồng cỏ cũng có thể gặp may: **đập cỏ thấp hoặc cỏ cao** có xác suất thấp (khoảng **2%** mỗi lần) rơi ra **1 linh thảo**."},{"t":"ul","items":["Chỉ áp dụng khi đạo hữu ở chế độ sinh tồn.","Loại thảo rơi ra là ngẫu nhiên: **Thanh Linh Thảo** và **Tử Vân Hoa** hay gặp nhất; **Nguyệt Quang Lan**, **Tinh Thần Diệp**, **Cốt Linh Chi** ít hơn; **Kim Nguyên Sâm**, **Băng Tâm Liên**, **Long Huyết Thảo**, **Huyết Ma Hoa** rất hiếm; **Cửu Chuyển Tiên Thảo** hiếm nhất.","**Khai Mạch Thảo** (dành cho giai đoạn Phàm Nhân) không rơi từ bụi cỏ, đạo hữu vẫn lấy từ hạt giống theo hướng dẫn trong tiên môn.","Linh thảo nhặt được dùng làm nguyên liệu luyện đan trong lò, giống như linh thảo tự trồng."]},{"t":"warn","text":"⚠️ Tỉ lệ rơi và danh sách loại thảo có thể được Tiên Sư điều chỉnh. Nếu khác với thông tin trong tiên môn, hãy lấy thông tin trong tiên môn làm chuẩn."}],"card":{"icon":"🧬","title":"Đạo, Hướng Tu & Nghề","desc":"7 đạo do thiên đạo định đoạt, 10 hướng tu chiến đấu và 9 nghề tu tiên — mỗi đạo hữu một con đường riêng."}},{"id":"claim","icon":"🏡","label":"Tông Môn","blocks":[{"t":"h","text":"🏡 Trận pháp hộ sơn"},{"t":"p","text":"Hệ thống trận pháp hộ sơn giúp đạo hữu bảo vệ động phủ và ngăn kẻ xấu phá hoại. Hãy kiểm tra chỉ dẫn/khẩu quyết hộ sơn đang vận hành trong tiên môn trước khi dựng đại trận."},{"t":"h","text":"🧱 Cách vận hành an toàn"},{"t":"ul","items":["Chọn khu vực phù hợp để dựng động phủ, kho bảo và công trình cá nhân.","Kiểm tra ranh giới trận pháp sau khi khai mở; đừng mặc định rằng toàn bộ khu vực xung quanh đã được hộ vệ.","Không chia sẻ quyền đạo hữu cho kẻ lạ nếu đạo hữu không tin tưởng.","Trước khi mở quyền xây/sửa cho bằng hữu, hãy kiểm tra đúng đạo hiệu và phạm vi quyền."]},{"t":"h","text":"🛡️ Mẹo tránh mất bảo vật"},{"t":"cards","cards":[{"title":"Kiểm tra ranh giới","text":"Đảm bảo rương, lò và công trình quan trọng nằm trong vùng được hộ vệ."},{"title":"Quản lý quyền","text":"Chỉ thêm người đạo hữu tin tưởng và gỡ quyền khi không còn cần thiết."},{"title":"Gặp sự cố?","text":"Chụp ảnh khu vực và thông báo cho Tiên Sư để được kiểm tra."}]},{"t":"warn","text":"⚠️ Khẩu quyết khai mở trận pháp và giới hạn đất có thể phụ thuộc cấu hình tiên môn. Hãy dùng lệnh trợ giúp của hệ thống hộ sơn trong tiên môn hoặc hỏi Tiên Sư để biết cú pháp chính xác."}],"card":{"icon":"🏡","title":"Tông Môn","desc":"Dựng trận pháp bảo vệ tông môn, kiểm tra ranh giới và quản lý quyền đạo hữu."}},{"id":"marry","icon":"💕","label":"Đạo Lữ","blocks":[{"t":"h","text":"💕 Hệ thống đạo lữ"},{"t":"p","text":"Kết duyên đạo lữ là bí thuật dành cho hai đạo hữu muốn đồng hành trong tiên môn. Theo thông tin hiển thị trên website, đạo lữ có thể nhận buff XP và hiệu ứng hồi máu ×2 khi ở gần nhau."},{"t":"h","text":"💌 Trước khi kết duyên"},{"t":"ul","items":["Thống nhất với đạo hữu kia trước khi gửi lời mời.","Đảm bảo cả hai đang tại môn và làm theo thông báo của hệ thống.","Đọc kỹ nội dung xác nhận trước khi đồng ý."]},{"t":"h","text":"✨ Quyền lợi"},{"t":"cards","cards":[{"title":"Buff XP","text":"Có thể nhận hiệu ứng tăng XP theo cơ chế kết duyên của tiên môn."},{"title":"Ở gần nhau","text":"Hiệu ứng hồi máu được mô tả là tăng ×2 khi ở gần người thương."}]},{"t":"note","text":"💡 Cú pháp khẩu quyết kết duyên và cách ly duyên chưa được xác nhận trong nội dung hiện có. Hãy kiểm tra menu/khẩu quyết trợ giúp trong tiên môn hoặc hỏi Tiên Sư để tránh dùng sai lệnh."}],"card":{"icon":"💕","title":"Đạo Lữ Kết Duyên","desc":"Kết giao đạo lữ, nhận buff XP và hồi máu ×2 khi ở cạnh người thương."}},{"id":"spawner","icon":"⚙️","label":"Yêu Thú Sào","blocks":[{"t":"h","text":"⚙️ Yêu thú sào và khu luyện bảo"},{"t":"p","text":"Yêu thú sào hỗ trợ tạo khu luyện bảo theo thiết lập của tiên môn. Hiệu quả có thể phụ thuộc khoảng cách đạo hữu, giới hạn khu vực và quy định chống lag."},{"t":"h","text":"🔧 Cách vận hành hiệu quả"},{"t":"ul","items":["Xây khu luyện bảo gọn gàng, có đường đi và khu vực thu gom bảo vật an toàn.","Đứng trong phạm vi hoạt động mà tiên môn yêu cầu nếu yêu thú sào cần đạo hữu ở gần.","Không đặt quá nhiều luyện bảo trận hoặc tạo cơ chế gây lag.","Kiểm tra quy định tiên môn trước khi xây luyện bảo trận tự động."]},{"t":"h","text":"🧰 Khi yêu thú sào không hoạt động"},{"t":"ul","items":["Kiểm tra khu vực có bị giới hạn hoặc hộ vệ hay không.","Thử đứng gần sào và chờ một lúc.","Kiểm tra giới hạn yêu thú hoặc thông báo hiển thị trong tiên môn.","Nếu vẫn lỗi, gửi tọa độ và ảnh sào cho Tiên Sư."]},{"t":"warn","text":"⚠️ Cách đặt, nâng cấp, giá và giới hạn yêu thú sào cụ thể cần theo cấu hình thực tế của ZAYMC Tiên Môn. Không nên dựa vào chỉ dẫn của tiên môn khác."}],"card":{"icon":"⚙️","title":"Yêu Thú Sào","desc":"Khai mở yêu thú sào luyện bảo, mẹo vận hành hiệu quả và cách xử lý khi sào lỗi."}},{"id":"rank","icon":"👑","label":"Tiên Giai","blocks":[{"t":"h","text":"👑 Tiên giai hệ thống"},{"t":"p","text":"Tiên giai là các bậc quyền lợi dành cho đạo hữu. Website hiện giới thiệu các bậc VIP, MVP, ELITE và GOD, có thể mở khóa home, kit và lệnh tiện ích theo từng cấp."},{"t":"h","text":"🏆 Các bậc tiên giai"},{"t":"cards","cards":[{"title":"VIP","text":"Bậc tiên giai hỗ trợ đạo hữu với các quyền lợi theo gói."},{"title":"MVP","text":"Bậc tiên giai cao hơn với quyền lợi tùy gói."},{"title":"ELITE","text":"Gói tiên giai với các tiện ích được quy định trong tiên môn."},{"title":"GOD","text":"Bậc tiên giai cao trong danh sách gói được giới thiệu."}]},{"t":"h","text":"🎁 Quyền lợi và thỉnh tiên giai"},{"t":"ul","items":["Quyền lợi có thể gồm lệnh home, kit và lệnh tiện ích.","Kiểm tra bảng giá và danh sách quyền lợi chính thức trước khi thỉnh.","Giữ lại hóa đơn hoặc ảnh giao dịch nếu cần hỗ trợ.","Không gửi linh mật tài khoản cho bất kỳ ai để nhận tiên giai."]},{"t":"note","text":"💡 Giá, phương thức thanh toán và quyền lợi chi tiết có thể thay đổi. Hãy xem mục khai duyên/thỉnh tiên giai chính thức trên website hoặc liên hệ Tiên Sư trước khi thanh toán."}],"card":{"icon":"👑","title":"Tiên Giai Hệ Thống","desc":"Thăng tiên giai VIP, MVP, ELITE, GOD bằng Xu — mở khóa home, kit và lệnh tiện ích."}},{"id":"napthe","icon":"💳","label":"Hiến Nạp","blocks":[{"t":"h","text":"💳 Hiến nạp linh thạch qua thẻ"},{"t":"p","text":"Đạo hữu có thể dùng khẩu quyết `/napthe` ngay trong tiên môn để hiến nạp thẻ và nhận linh thạch theo hệ thống."},{"t":"h","text":"🧾 Khẩu quyết hiến nạp"},{"t":"note","text":"`/napthe <nhà mạng> <mệnh giá> <serial> <mã thẻ>`"},{"t":"h","text":"📌 Trình tự hiến nạp"},{"t":"ul","items":["Kiểm tra đúng nhà mạng và mệnh giá của thẻ.","Nhập chính xác số serial và mã thẻ theo thứ tự trong cú pháp.","Gửi lệnh một lần và chờ hệ thống xử lý kết quả.","Kiểm tra thông báo trong tiên môn để biết giao dịch thành công hay thất bại."]},{"t":"warn","text":"⚠️ Kiểm tra kỹ thông tin trước khi gửi. Không chia sẻ mã thẻ hoặc serial công khai trong truyền âm, Quần Tiên Hội hay với người khác."},{"t":"h","text":"🛟 Giao dịch gặp trục trặc?"},{"t":"p","text":"Nếu quá trình hiến nạp thất bại, linh thạch chưa được ghi nhận hoặc phát sinh vấn đề giao dịch, đạo hữu hãy đến kênh **Quần Tiên Hội Ticket** và **tạo một Ticket mới** để thỉnh cầu Tiên Sư kiểm tra, hỗ trợ."},{"t":"p","text":"Khi lập Ticket, hãy cung cấp đạo hiệu cùng thông tin giao dịch cần thiết để Tiên Sư tra xét. Tuyệt đối không công khai mã thẻ, serial hoặc linh mật tài khoản."}]},{"id":"trade","icon":"🛡️","label":"Linh Giáp Trade","blocks":[{"t":"h","text":"🛡️ Trade linh giáp bằng Linh Thạch"},{"t":"p","text":"Đạo hữu có thể đổi **linh giáp donate cấp 1–30** (mũ, áo, quần, giày) bằng **Linh Thạch** ngay trong tiên môn, không cần hiến nạp trực tiếp. Linh Thạch tự chế từ nguyên liệu trong tiên môn."},{"t":"h","text":"📜 Khẩu quyết"},{"t":"ul","items":["`/co` — Mở menu đổi bảo.","Chọn **Trade Linh Giáp** → chọn tier → chọn mũ / áo / quần / giày → bấm vào cấp muốn đổi.","Chọn **Item Trade** để xem công thức chế từng bậc Linh Thạch.","Gặp **NPC thương nhân** (nếu có), chuột phải để mở menu."]},{"t":"h","text":"🏅 Ba giai linh giáp"},{"t":"cards","cards":[{"title":"Phàm Giai · cấp 1–10","text":"Chất liệu sắt. Kỹ năng **Hồi Khí**: tự hồi máu theo thời gian.","tone":"pham"},{"title":"Địa Giai · cấp 11–20","text":"Chất liệu kim cương. Thêm **Phản Chấn**: có cơ hội phản lại một phần sát thương.","tone":"dia"},{"title":"Thiên Giai · cấp 21–30","text":"Chất liệu netherite. Thêm **Bất Diệt**: chí mạng được cứu sống (có hồi chiêu), kèm kháng lửa.","tone":"thien"}]},{"t":"ul","items":["Kỹ năng linh giáp là **bị động**: mặc đủ 4 món donate là tự bật. Tier thấp nhất trong 4 món quyết định tier của bộ; bộ tier cao có luôn kỹ năng tier thấp.","Linh giáp được phù phép đầy đủ, có thể vượt giới hạn gốc của game.","Mặc đủ 4 món từ **cấp 20** được cộng thêm tim tối đa; từ **cấp 25** có thêm **Địa Chấn** (rơi từ cao tạo chấn động, giảm sát thương rơi)."]},{"t":"h","text":"💎 Giá đổi theo cấp"},{"t":"p","text":"Từ cấp 2 trở lên, ngoài Linh Thạch còn phải **nộp thêm 1 món cùng loại ở cấp liền trước**. Mũ, áo, quần, giày cùng cấp có cùng giá. Số lượng tăng dần trong mỗi nhóm, cột cuối là số ở cấp đầu → cấp cuối của nhóm."},{"t":"table","head":["Cấp linh giáp","Linh Thạch cần","Số lượng"],"rows":[["1","Mảnh Linh Thạch (lt1)","4 → 4"],["2 – 4","Hạ Phẩm Linh Thạch (lt2)","6 → 10"],["5 – 9","Trung Phẩm Linh Thạch (lt3)","6 → 18"],["10 – 14","Thượng Phẩm Linh Thạch (lt4)","8 → 20"],["15 – 19","Cực Phẩm Linh Thạch (lt5)","10 → 26"],["20 – 24","Tiên Thạch (lt6)","13 → 33"],["25 – 28","Thần Thạch (lt7)","16 → 31"],["29 – 30","Hỗn Độn Thạch (lt8)","4 → 7"]]},{"t":"h","text":"⚒️ Chế Linh Thạch (8 bậc)"},{"t":"p","text":"Bậc thấp là nguyên liệu của bậc cao. Công thức dài chế trong menu `/co` → **Item Trade** (bấm vào Linh Thạch muốn chế)."},{"t":"table","head":["Id","Tên","Công thức"],"rows":[["`lt1`","Mảnh Linh Thạch","3 Lưu ly + 6 Mảnh sắt + 3 Đá đỏ → ra 2"],["`lt2`","Hạ Phẩm Linh Thạch","4 lt1 + 3 Thỏi sắt + 3 Thỏi đồng → ra 2"],["`lt3`","Trung Phẩm Linh Thạch","3 lt2 + 5 Thỏi vàng + 1 Khối lưu ly"],["`lt4`","Thượng Phẩm Linh Thạch","3 lt3 + 3 Kim cương + 1 Khối vàng + 2 Ngọc lục bảo"],["`lt5`","Cực Phẩm Linh Thạch","3 lt4 + 6 Kim cương + 4 Ngọc lục bảo + 2 Ngọc ender"],["`lt6`","Tiên Thạch","3 lt5 + 8 Ngọc lục bảo + 3 Mảnh netherite + 4 Blaze rod"],["`lt7`","Thần Thạch","3 lt6 + 6 Mảnh netherite + 1 Khối kim cương + 3 Nước mắt ghast"],["`lt8`","Hỗn Độn Thạch","3 lt7 + 2 Thỏi netherite + 1 Sao Nether + 1 Totem bất tử"]]},{"t":"warn","text":"⚠️ Bảng giá và công thức có thể được Tiên Sư điều chỉnh. Nếu khác với thông tin trong menu tiên môn, hãy lấy menu trong tiên môn làm chuẩn."}],"card":{"icon":"🛡️","title":"Linh Giáp Trade","desc":"Đổi linh giáp donate cấp 1–30 bằng Linh Thạch, xem giá đổi và công thức chế 8 bậc Linh Thạch."}}]}</script>
+
+<script src="wiki-render.js"></script>
+<script>
+function copyIP(ip){
+  var show=function(){var t=document.getElementById('toast');t.textContent='Đã sao chép: '+ip;t.classList.add('show');clearTimeout(window.__toastT);window.__toastT=setTimeout(function(){t.classList.remove('show')},2000)};
+  var fb=function(x){var a=document.createElement('textarea');a.value=x;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ip).then(show).catch(function(){fb(ip);show()})}else{fb(ip);show()}
+}
+function switchTab(type){
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.type===type)});
+  ['panel-java','panel-bedrock','panel-2-java','panel-2-bedrock'].forEach(function(id){
+    var el=document.getElementById(id);if(!el)return;
+    var t=id.indexOf('java')>-1?'java':'bedrock';
+    el.classList.toggle('active',t===type);
+    el.style.animationDelay='0ms'; /* đổi tab: hiện ngay, không chờ nhịp vào của hero */
+  });
+  if(window.__syncPills)window.__syncPills();
+}
+/* ===== BÍ ĐIỂN: nội dung nằm ở wiki.json, sửa bằng trang /admin ===== */
+/* Muốn bí điển cập nhật ngay không cần chờ Vercel build: điền link raw của wiki.json trên GitHub, ví dụ
+   'https://raw.githubusercontent.com/TEN/REPO/main/wiki.json' (repo phải public). Để trống = đọc file cùng web. */
+var WIKI_LIVE_URL='';
+var wikiData=null;
+function showWiki(id,anchorId,scroll){
+  if(!wikiData)return;
+  var tabs=wikiData.tabs;
+  if(!tabs.some(function(t){return t.id===id}))id=tabs[0]&&tabs[0].id;
+  document.querySelectorAll('#wikiTabs .wtab').forEach(function(b){b.classList.toggle('active',b.dataset.tab===id)});
+  document.querySelectorAll('#wikiPanels .wpanel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+id)});
+  if(window.__syncWiki)window.__syncWiki();
+  if(scroll){requestAnimationFrame(function(){
+    var target=(anchorId&&document.getElementById(anchorId))||document.querySelector('#wiki .wtabs')||document.getElementById('wiki');
+    if(target){target.scrollIntoView({behavior:'smooth',block:'start'})}
+  })}
+}
+WikiRender.stripEmoji=true;
+function renderWiki(d){
+  wikiData=d;
+  var cur=document.querySelector('#wikiTabs .wtab.active'),first=(cur&&d.tabs.some(function(t){return t.id===cur.dataset.tab})&&cur.dataset.tab)||(d.tabs[0]&&d.tabs[0].id);
+  document.getElementById('wikiTabs').innerHTML=WikiRender.tabs(d.tabs,first);
+  document.getElementById('wikiPanels').innerHTML=d.tabs.map(function(t){return WikiRender.panel(t,t.id===first)}).join('');
+  document.getElementById('featCards').innerHTML=WikiRender.cards(d.tabs);
+  if(window.__syncWiki)window.__syncWiki(true);
+  if(window.__reveal)window.__reveal();
+}
+var wikiEmbedded=null;
+try{wikiEmbedded=JSON.parse(document.getElementById('wikiData').textContent)}catch(e){}
+async function loadWiki(){
+  /* hiện ngay bản nhúng sẵn (chạy cả khi mở file trực tiếp), rồi lấy bản mới nhất nếu có */
+  if(wikiEmbedded&&wikiEmbedded.tabs)renderWiki(wikiEmbedded);
+  var urls=(WIKI_LIVE_URL?[WIKI_LIVE_URL]:[]).concat(['wiki.json']);
+  for(var i=0;i<urls.length;i++){
+    var ctl=window.AbortController?new AbortController():null,to=ctl&&setTimeout(function(){ctl.abort()},6000);
+    try{
+      var r=await fetch(urls[i],{cache:'no-cache',signal:ctl?ctl.signal:undefined});clearTimeout(to);
+      if(!r.ok)continue;
+      var d=await r.json();
+      if(d&&d.tabs){if(JSON.stringify(d)!==JSON.stringify(wikiEmbedded))renderWiki(d);return}
+    }catch(e){clearTimeout(to)}
+  }
+  if(!wikiData)document.getElementById('wikiPanels').innerHTML='<div class="wc wloading">Không tải được bí điển. Đạo hữu thử tải lại trang nhé.</div>';
+}
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('[data-tab]');
+  if(!el||!document.getElementById('wiki').contains(el)&&!el.classList.contains('fc'))return;
+  e.preventDefault();
+  showWiki(el.dataset.tab,el.dataset.anchor,!el.classList.contains('wtab'));
+});
+loadWiki();
+function setStatus(online){
+  var b=document.getElementById('statusBadge');
+  if(!b)return;
+  if(online){
+    b.className='badge online';
+    b.innerHTML='<span class="dot"></span>Tiên môn khai mở';
+  }else{
+    b.className='badge offline';
+    b.innerHTML='<span class="dot"></span>Tiên môn phong bế';
+  }
+}
+async function fetchStatus(){
+  try{
+    var r=await fetch('https://api.mcsrvstat.us/3/zaymc.vel-go.fun:25360');
+    var d=await r.json();
+    setCount(document.getElementById('onlinePlayers'),d.online?((d.players&&d.players.online)||0):0);
+    setStatus(d.online);
+  }catch(e){
+    document.getElementById('onlinePlayers').textContent='N/A';
+    setStatus(false);
+  }
+}
+fetchStatus();setInterval(fetchStatus,60000);
+document.querySelectorAll('.smooth').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+});
+
+/* ===== CHUYỂN ĐỘNG: đếm số, thanh trượt, hiện dần, parallax ===== */
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function setCount(el,to){
+  if(!el)return;
+  var from=parseInt(el.textContent,10);if(isNaN(from))from=0;
+  if(RM||from===to){el.textContent=to;return}
+  var t0=performance.now(),ms=900;
+  (function f(t){var p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,4);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0);
+}
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  /* thanh trượt chỉ dùng translate + scaleX; chiều rộng 1px nên không bị méo */
+  function place(ind,el,y){if(!ind)return;if(!el){ind.style.opacity='0';return}ind.style.opacity='1';ind.style.transform='translate('+el.offsetLeft+'px,'+(y||0)+'px) scaleX('+el.offsetWidth+')'}
+  function placeNow(ind,el,y){ind.style.transition='none';place(ind,el,y);void ind.offsetWidth;ind.style.transition=''}
+
+  /* pill tab Java / Bedrock */
+  var tabBars=$$('.tabs');
+  function box(p,el,now){if(!el){p.style.opacity='0';return}if(now)p.style.transition='none';p.style.opacity='1';p.style.width=el.offsetWidth+'px';p.style.transform='translateX('+el.offsetLeft+'px)';if(now){void p.offsetWidth;p.style.transition=''}}
+  tabBars.forEach(function(t){var p=document.createElement('span');p.className='tab-pill';p.setAttribute('aria-hidden','true');t.insertBefore(p,t.firstChild);t.classList.add('has-pill');box(p,$('.tab.active',t),true)});
+  window.__syncPills=function(now){tabBars.forEach(function(t){box($('.tab-pill',t),$('.tab.active',t),now)})};
+
+  /* gạch chân tab bí điển (nội dung do wiki render tạo lại nên dựng lại thanh khi cần) */
+  window.__syncWiki=function(now){
+    var c=$('#wikiTabs');if(!c)return;
+    var ind=$('.wtab-ind',c);
+    if(!ind){ind=document.createElement('span');ind.className='wtab-ind';ind.setAttribute('aria-hidden','true');c.appendChild(ind);c.classList.add('has-ind');now=true}
+    var a=$('.wtab.active',c);
+    (now?placeNow:place)(ind,a,a?a.offsetTop+a.offsetHeight-2:0);
+  };
+
+  /* nav: gạch đỏ trượt theo link đang rê / mục đang xem */
+  var nav=$('nav'),nl=$('.nl'),links=$$('.nl a'),current=links[0];
+  var navInd=document.createElement('li');navInd.className='nav-ind';navInd.setAttribute('aria-hidden','true');nl.appendChild(navInd);nl.classList.add('has-ind');
+  function setActive(a,now){
+    current=a;links.forEach(function(x){x.classList.toggle('current',x===a)});
+    (now?placeNow:place)(navInd,a);
+    if(nl.scrollWidth>nl.clientWidth)nl.scrollTo({left:Math.max(0,a.offsetLeft-24),behavior:RM?'auto':'smooth'});
+  }
+  links.forEach(function(a){a.addEventListener('mouseenter',function(){place(navInd,a)});a.addEventListener('focus',function(){place(navInd,a)})});
+  nl.addEventListener('mouseleave',function(){place(navInd,current)});
+  nl.addEventListener('focusout',function(){place(navInd,current)});
+  setActive(current,true);
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var a=links.filter(function(x){return x.getAttribute('href')==='#'+e.target.id})[0];if(a)setActive(a)})},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(a){var s=$(a.getAttribute('href'));if(s)spy.observe(s)});
+  }
+  var relayout=function(){window.__syncPills(true);window.__syncWiki(true);place(navInd,current)};
+  addEventListener('resize',relayout);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){relayout();placeNow(navInd,current)});
+
+  /* cuộn: bóng cho nav + parallax nhẹ cho mặt trời; dừng vòng lặp khi hero khuất */
+  var hero=$('.hero'),tick=false,heroOn=true;
+  function onScroll(){ if(0)return;
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){tick=false;nav.classList.toggle('scrolled',scrollY>8);});
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){heroOn=es[0].isIntersecting;hero.classList.toggle('off',!heroOn)}).observe(hero);
+
+  /* hiện dần khi cuộn tới, lần lượt cách nhau 80ms trong mỗi lần hiện */
+  var SEL='.eyebrow,.st,.ss,.stats .sc,.fc,.jh,.step,#wikiTabs,#join .jbox>div:last-child,footer>*';
+  var io=null;
+  if(document.documentElement.classList.contains('js-anim')){
+    io=new IntersectionObserver(function(es){
+      var vis=es.filter(function(e){return e.isIntersecting}).sort(function(a,b){return a.target.compareDocumentPosition(b.target)&4?-1:1});
+      vis.forEach(function(e,i){
+        var el=e.target,d=Math.min(i,5)*60;io.unobserve(el);
+        el.style.setProperty('--d',d+'ms');el.classList.add('in');
+        var c=el.querySelector('[data-count]');if(c)setCount(c,+c.getAttribute('data-count'));
+        setTimeout(function(){el.removeAttribute('data-r');el.classList.remove('in');el.style.removeProperty('--d')},d+700); /* trả lại hover/transition bình thường */
+      });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  }
+  window.__reveal=function(){
+    if(!io)return;
+    $$(SEL).forEach(function(el){
+      if(el.__r)return;el.__r=1;el.setAttribute('data-r','');
+      var c=el.querySelector('[data-count]');if(c)c.textContent='0';
+      io.observe(el);
+    });
+  };
+  window.__reveal();
+
+  /* vệt sáng đi theo con trỏ trên thẻ (chỉ chuột) */
+  if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
+    document.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.fc,.wcard');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+  }
+  window.__syncWiki(true);
+
+  /* nút sao chép: đổi chữ "Sao chép" → "Đã chép" */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.ipbox,.portbox');if(!b)return;
+    var c=b.querySelector('.copy');if(!c)return;
+    var flip=function(txt){c.textContent=txt;c.classList.remove('swap');void c.offsetWidth;c.classList.add('swap')};
+    clearTimeout(c.__t);flip('Đã chép');c.__t=setTimeout(function(){flip('Sao chép')},1800);
+  });
+})();
+
+</script>
+
+
+<script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="7dc42c54-2d47-4399-832a-e8c1b722f488";
+(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;document.head.appendChild(s)}
+['pointerdown','keydown','scroll'].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true})});
+addEventListener('load',function(){setTimeout(load,4000)})})();</script>
+
+</body>
+</html>
